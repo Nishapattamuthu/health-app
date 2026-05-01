@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Health Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(!localStorage.getItem("userId")){
+window.location="/login.html";
+}
+</script>
+<h1>🏥 Health Dashboard</h1>
+
+<div class="container">
+
+<div class="card">
+<h3>User Data</h3>
+<button onclick="loadDashboard()">Load Dashboard</button>
+<div id="dashboardData"></div>
+</div>
+
+<div class="card">
+<h3>Track Actions</h3>
+<button onclick="addWater()">💧 Water</button>
+<button onclick="addWorkout()">🏃 Workout</button>
+<button onclick="addFood()">🍽 Food</button>
+<button onclick="checkProgress()">📊 Progress</button>
+<button onclick="loadWeightChart()">📈 Weight Graph</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+    <h3>Weight Progress</h3>
+<canvas id="weightChart"></canvas>
+<h3>Progress Result</h3>
+
+<div id="result"></div>
+<div id="result"></div>
+
+<h4>Calories</h4>
+<div class="bar"><div id="calBar" class="fill"></div></div>
+
+<h4>Water</h4>
+<div class="bar"><div id="waterBar" class="fill blue"></div></div>
+
+<h4>Workout</h4>
+<div class="bar"><div id="workBar" class="fill orange"></div></div>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>
